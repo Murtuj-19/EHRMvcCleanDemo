@@ -1,0 +1,38 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Doctor Appointments Overview";
+}
+
+<h2>Doctor Appointments Overview</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Doctor Name</th>
+            <th>Specialty</th>
+            <th>Total Appointments</th>
+            <th>Next Appointment</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doctor in Model)
+        {
+            <tr>
+                <td>@doctor.DoctorName</td>
+                <td>@doctor.Specialty</td>
+                <td>@doctor.TotalAppointments</td>
+                <td>
+                    @if (doctor.NextAppointmentDate != null)
+                    {
+                        @doctor.NextAppointmentDate.ToString("dd-MMM-yyyy hh:mm tt")
+                    }
+                    else
+                    {
+                        <span class="text-muted">No Upcoming Appointment</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
